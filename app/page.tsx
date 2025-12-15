@@ -1,103 +1,129 @@
-import Image from "next/image";
-
-export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
-  );
+"use client";
+import React from "react";
+import Head from "next/head";
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import Features from "@/components/Features";
+import Collection from "@/components/Collection";
+import Story from "@/components/Story";
+import Footer from "@/components/Footer";
+import Editions from "@/components/Editions";
+interface ProductCard {
+  id: number;
+  name: string;
+  price: string;
+  originalPrice: string;
+  image: string;
+  badge?: string;
 }
+
+const Home: React.FC = () => {
+  const products: ProductCard[] = [
+    {
+      id: 1,
+      name: "Ethereal Silk Midi",
+      price: "₹2,499",
+      originalPrice: "₹8,999",
+      image:
+        "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=400",
+      badge: "BESTSELLER",
+    },
+    {
+      id: 2,
+      name: "Midnight Grace Blazer",
+      price: "₹2,999",
+      originalPrice: "₹12,999",
+      image:
+        "https://images.unsplash.com/photo-1574258483424-BCcb04b3f815?q=80&w=400",
+      badge: "NEW",
+    },
+    {
+      id: 3,
+      name: "Aurora Bohemian Dress",
+      price: "₹1,899",
+      originalPrice: "₹7,500",
+      image:
+        "https://images.unsplash.com/photo-1562572159-4efc207f5aff?q=80&w=400",
+    },
+    {
+      id: 4,
+      name: "Executive Wrap Ensemble",
+      price: "₹2,299",
+      originalPrice: "₹9,999",
+      image:
+        "https://images.unsplash.com/photo-1617922001434-c7a421478701?q=80&w=400",
+    },
+    {
+      id: 5,
+      name: "Vintage Romance Gown",
+      price: "₹2,799",
+      originalPrice: "₹11,500",
+      image:
+        "https://images.unsplash.com/photo-1566479179817-582775e59cc2?q=80&w=400",
+    },
+    {
+      id: 6,
+      name: "Modern Minimalist Shift",
+      price: "₹2,199",
+      originalPrice: "₹8,499",
+      image:
+        "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=400",
+    },
+  ];
+
+  
+const editions = [
+  {
+    slug: "wedding",
+    title: "The Wedding Edition",
+    subtitle: "Regal couture, heirloom details, bespoke silhouettes.",
+    image: "https://images.unsplash.com/photo-1597861512228-568333b000a6?q=80&w=1800&auto=format&fit=crop",
+    badge: "Bestseller",
+  },
+  {
+    slug: "summer",
+    title: "The Summer Edition",
+    subtitle: "Breezy linens, pastel palettes, effortless drapes.",
+    image: "https://images.unsplash.com/photo-1520975916090-3105956dac38?q=80&w=1200&auto=format&fit=crop",
+  },
+  {
+    slug: "western",
+    title: "The Western Edition",
+    subtitle: "Tailored blazers, power dresses, modern minimalism.",
+    image: "https://images.unsplash.com/photo-1542131596-dea5384842c6?q=80&w=1200&auto=format&fit=crop",
+  },
+  {
+    slug: "festive",
+    title: "The Festive Edition",
+    subtitle: "Jewel tones, handwork accents, statement textures.",
+    image: "https://images.unsplash.com/photo-1570409627249-9a74b51b3b86?q=80&w=1200&auto=format&fit=crop",
+  },
+];
+
+
+  return (
+    <>
+      <Head>
+        <title>STITCHED BY MUMTAJ | Couture Fashion Redefined</title>
+        <meta
+          name="description"
+          content="Bespoke fashion with Zara aesthetics at revolutionary prices. Custom tailoring that transforms how you dress."
+        />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" href="/favicon.ico" />
+      </Head>
+
+      <div className="min-h-screen bg-gradient-to-b from-amber-50 to-white">
+        <Navbar />
+        <Hero />
+        <Features />
+        {/* <Collection products={products} /> */}
+        <Editions editions={editions} />
+        <Story />
+        <Footer />
+      </div>
+    </>
+  );
+};
+
+export default Home;
